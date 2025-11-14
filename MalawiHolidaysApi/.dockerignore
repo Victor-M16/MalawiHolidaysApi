@@ -1,0 +1,51 @@
+# .dockerignore
+# Prevent unnecessary files from being copied into Docker image
+
+# Build artifacts
+**/bin/
+**/obj/
+**/out/
+
+# Database files (will be created in container)
+**/*.db
+**/*.db-shm
+**/*.db-wal
+
+# IDE files
+**/.vs/
+**/.vscode/
+**/.idea/
+*.user
+*.suo
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Documentation
+README.md
+docs/
+*.md
+
+# Tests
+**/tests/
+**/*.Tests/
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+azure-pipelines.yml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+**/logs/
+**/*.log

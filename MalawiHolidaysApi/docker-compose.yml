@@ -1,0 +1,28 @@
+# docker-compose.yml
+# For local development and testing
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: malawi-holidays-api
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+    volumes:
+      # Persist database outside container
+      - api-data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  api-data:
+    driver: local
